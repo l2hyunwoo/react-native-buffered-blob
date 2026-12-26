@@ -1,5 +1,34 @@
 # react-native-buffered-blob
 
+> [!WARNING]
+> **This project is no longer developed.** `react-native-buffered-blob` and `react-native-nitro-buffered-blob` will not receive new features or fixes. Version 1.0.0 stays on npm, so existing installs keep working. For new projects, use one of the [alternatives](#alternatives) below.
+
+### Why
+
+Actively maintained libraries now cover what this project set out to do: reading and writing files in chunks without base64.
+
+### Known issue in 1.0.0
+
+This issue will not be fixed.
+
+- `react-native-nitro-buffered-blob` does not install alongside `react-native-nitro-modules` 0.37.2. npm fails with `ERESOLVE` because the peer range is `^0.33.9`. Dependency resolution succeeds with 0.33.9.
+
+### Alternatives
+
+| Your situation | Consider |
+| --- | --- |
+| You use Expo, or can add Expo modules | [`expo-file-system`](https://docs.expo.dev/versions/latest/sdk/filesystem/): `File.open()` reads bytes from any offset, `File.readableStream()` returns a stream |
+| You do not use Expo | [`@dr.pogodin/react-native-fs`](https://github.com/birdofpreyru/react-native-fs): `read(path, length, position, 'ArrayBuffer')` |
+| You already use Nitro Modules | [`react-native-nitro-file-system`](https://www.npmjs.com/package/react-native-nitro-file-system) (Node.js `fs` style) or [`react-native-nitro-file-manager`](https://www.npmjs.com/package/react-native-nitro-file-manager) (requires React Native 0.87+) |
+| You need downloads that continue in the background | [`@kesha-antonov/react-native-background-downloader`](https://www.npmjs.com/package/@kesha-antonov/react-native-background-downloader) |
+| You only need file hashes | [`@preeternal/react-native-file-hash`](https://www.npmjs.com/package/@preeternal/react-native-file-hash) |
+
+This table was checked against package sources and documentation in December 2026. It compares features only: memory use and speed were not measured. Check each library's React Native version requirements before you switch.
+
+---
+
+_The original README follows. It is kept for existing users._
+
 <p align="center">
   <i>No more OOM, just use buffered-blob</i>
 </p>
