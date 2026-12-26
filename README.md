@@ -1,5 +1,46 @@
 # react-native-buffered-blob
 
+> [!WARNING]
+> **This project is no longer developed.** `react-native-buffered-blob` and `react-native-nitro-buffered-blob` will not receive new features or fixes. Version 1.0.0 stays on npm, so existing installs keep working. For new projects, use one of the [alternatives](#alternatives) below.
+
+### Why
+
+Actively maintained libraries now cover what this project set out to do: reading and writing files in chunks without base64. The "No more OOM" claim below was never backed by a memory measurement, so please do not rely on it.
+
+### Known issues in 1.0.0
+
+These issues will not be fixed.
+
+**Confirmed by running it**
+
+- `react-native-nitro-buffered-blob` does not install alongside `react-native-nitro-modules` 0.37.2. npm fails with `ERESOLVE` because the peer range is `^0.33.9`. Dependency resolution succeeds with 0.33.9.
+
+**Found by reading the source, not reproduced on a device**
+
+- `react-native-nitro-buffered-blob`, iOS: a read error is treated as end of file, so a reader can return a truncated file without an error.
+- `react-native-nitro-buffered-blob`, iOS: a failed disk write during a download is ignored, so a download can report success and leave an incomplete file.
+- `react-native-buffered-blob`, iOS: if a response arrives after the download has already finished, the URLSession completion handler is never called.
+- `react-native-buffered-blob`: native errors from `readNextChunk()`, `write()` and the download promise are not wrapped in `BlobError`, although this README says all operations throw it.
+- `react-native-nitro-buffered-blob` exports only types and enums. Changing the import path, as described below, is not enough to use it.
+
+If you still use the Nitro package on iOS, compare the size or hash of each file with a known value before you trust it.
+
+### Alternatives
+
+| Your situation | Consider |
+| --- | --- |
+| You use Expo, or can add Expo modules | [`expo-file-system`](https://docs.expo.dev/versions/latest/sdk/filesystem/): `File.open()` reads bytes from any offset, `File.readableStream()` returns a stream |
+| You do not use Expo | [`@dr.pogodin/react-native-fs`](https://github.com/birdofpreyru/react-native-fs): `read(path, length, position, 'ArrayBuffer')` |
+| You already use Nitro Modules | [`react-native-nitro-file-system`](https://www.npmjs.com/package/react-native-nitro-file-system) (Node.js `fs` style) or [`react-native-nitro-file-manager`](https://www.npmjs.com/package/react-native-nitro-file-manager) (requires React Native 0.87+) |
+| You need downloads that continue in the background | [`@kesha-antonov/react-native-background-downloader`](https://www.npmjs.com/package/@kesha-antonov/react-native-background-downloader) |
+| You only need file hashes | [`@preeternal/react-native-file-hash`](https://www.npmjs.com/package/@preeternal/react-native-file-hash) |
+
+This table was checked against package sources and documentation in December 2026. It compares features only: memory use and speed were not measured. Check each library's React Native version requirements before you switch.
+
+---
+
+_The original README follows. It is kept for existing users._
+
 <p align="center">
   <i>No more OOM, just use buffered-blob</i>
 </p>
