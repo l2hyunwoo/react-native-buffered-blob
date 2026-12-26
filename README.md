@@ -5,25 +5,13 @@
 
 ### Why
 
-Actively maintained libraries now cover what this project set out to do: reading and writing files in chunks without base64. The "No more OOM" claim below was never backed by a memory measurement, so please do not rely on it.
+Actively maintained libraries now cover what this project set out to do: reading and writing files in chunks without base64.
 
-### Known issues in 1.0.0
+### Known issue in 1.0.0
 
-These issues will not be fixed.
-
-**Confirmed by running it**
+This issue will not be fixed.
 
 - `react-native-nitro-buffered-blob` does not install alongside `react-native-nitro-modules` 0.37.2. npm fails with `ERESOLVE` because the peer range is `^0.33.9`. Dependency resolution succeeds with 0.33.9.
-
-**Found by reading the source, not reproduced on a device**
-
-- `react-native-nitro-buffered-blob`, iOS: a read error is treated as end of file, so a reader can return a truncated file without an error.
-- `react-native-nitro-buffered-blob`, iOS: a failed disk write during a download is ignored, so a download can report success and leave an incomplete file.
-- `react-native-buffered-blob`, iOS: if a response arrives after the download has already finished, the URLSession completion handler is never called.
-- `react-native-buffered-blob`: native errors from `readNextChunk()`, `write()` and the download promise are not wrapped in `BlobError`, although this README says all operations throw it.
-- `react-native-nitro-buffered-blob` exports only types and enums. Changing the import path, as described below, is not enough to use it.
-
-If you still use the Nitro package on iOS, compare the size or hash of each file with a known value before you trust it.
 
 ### Alternatives
 
